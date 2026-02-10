@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Kamu, Cintaku ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+        }
+        
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            position: relative;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Animasi fade in untuk kontainer */
+        @keyframes containerEntrance {
+            0% { opacity: 0; transform: translateY(50px) scale(0.9); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        .container {
+            animation: containerEntrance 1.5s ease-out forwards;
+        }
+        
+        /* Hati berdenyut di background */
+        .pulse-heart {
+            position: absolute;
+            font-size: 300px;
+            color: rgba(255, 107, 129, 0.05);
+            z-index: 0;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: heartbeat 2.5s ease-in-out infinite;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            5% { transform: translate(-50%, -50%) scale(1.1); }
+            10% { transform: translate(-50%, -50%) scale(1); }
+            15% { transform: translate(-50%, -50%) scale(1.15); }
+            20% { transform: translate(-50%, -50%) scale(1); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+        
+        .header {
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+        
+        /* Animasi untuk judul utama */
+        @keyframes titleEntrance {
+            0% { 
+                opacity: 0; 
+                transform: translateY(-30px) rotate(-5deg);
+                letter-spacing: 20px;
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateY(0) rotate(0);
+                letter-spacing: 5px;
+            }
+        }
+        
+        h1 {
+            color: #ff6b81;
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            margin-bottom: 15px;
+            text-shadow: 0 5px 15px rgba(255, 107, 129, 0.3);
+            animation: titleEntrance 2s ease-out forwards;
+            animation-delay: 0.5s;
+            opacity: 0;
+        }
+        
+        /* Animasi untuk subtitle */
+        @keyframes subtitleEntrance {
+            0% { 
+                opacity: 0; 
+                transform: translateY(30px);
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateY(0);
+            }
+        }
+        
+        .subtitle {
+            color: #a9b7d0;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            animation: subtitleEntrance 1.5s ease-out forwards;
+            animation-delay: 1.2s;
+            opacity: 0;
+        }
+        
+        .date {
+            color: #8892b0;
+            font-size: 1.1rem;
+            animation: subtitleEntrance 1.5s ease-out forwards;
+            animation-delay: 1.5s;
+            opacity: 0;
+        }
+        
+        .message-container {
+            position: relative;
+            z-index: 2;
+            margin-bottom: 40px;
+        }
+        
+        /* Animasi untuk setiap paragraf pesan */
+        @keyframes messageEntrance {
+            0% { 
+                opacity: 0; 
+                transform: translateX(-50px);
+                filter: blur(5px);
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateX(0);
+                filter: blur(0);
+            }
+        }
+        
+        .message-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+            border-left: 4px solid #ff6b81;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+        }
+        
+        .message-box:nth-child(1) {
+            animation: messageEntrance 1.8s ease-out forwards;
+            animation-delay: 1.8s;
+        }
+        
+        .message-box:nth-child(2) {
+            animation: messageEntrance 1.8s ease-out forwards;
+            animation-delay: 2.3s;
+        }
+        
+        .message-box:nth-child(3) {
+            animation: messageEntrance 1.8s ease-out forwards;
+            animation-delay: 2.8s;
+        }
+        
+        .message {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #e4e9f7;
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .message:before {
+            content: "❤";
+            position: absolute;
+            left: 0;
+            color: #ff6b81;
+            font-size: 1rem;
+        }
+        
+        /* Animasi untuk elemen interaktif */
+        @keyframes elementEntrance {
+            0% { 
+                opacity: 0; 
+                transform: scale(0.8) rotate(10deg);
+            }
+            100% { 
+                opacity: 1; 
+                transform: scale(1) rotate(0);
+            }
+        }
+        
+        .interactive-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 2;
+            opacity: 0;
+            animation: elementEntrance 1.5s ease-out forwards;
+            animation-delay: 3.3s;
+        }
+        
+        .love-button {
+            background: linear-gradient(135deg, #ff6b81 0%, #ff4757 100%);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 25px rgba(255, 107, 129, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .love-button:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .love-button:hover:before {
+            left: 100%;
+        }
+        
+        .love-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(255, 107, 129, 0.6);
+        }
+        
+        .love-button:active {
+            transform: translateY(2px);
+        }
+        
+        /* Animasi untuk hati yang muncul */
+        @keyframes heartPop {
+            0% { 
+                opacity: 0; 
+                transform: scale(0) rotate(0deg);
+            }
+            50% { 
+                opacity: 1; 
+                transform: scale(1.2) rotate(180deg);
+            }
+            100% { 
+                opacity: 1; 
+                transform: scale(1) rotate(360deg);
+            }
+        }
+        
+        .heart-counter {
+            font-size: 1.8rem;
+            color: #ff6b81;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .counter-heart {
+            animation: heartPop 0.8s ease-out;
+        }
+        
+        /* Galeri dengan efek foto muncul */
+        @keyframes photoEntrance {
+            0% { 
+                opacity: 0; 
+                transform: scale(0.5) rotateY(90deg);
+            }
+            100% { 
+                opacity: 1; 
+                transform: scale(1) rotateY(0);
+            }
+        }
+        
+        .gallery {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: elementEntrance 1.5s ease-out forwards;
+            animation-delay: 3.8s;
+        }
+        
+        .memory {
+            width: 150px;
+            height: 150px;
+            border-radius: 15px;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(255, 107, 129, 0.2), rgba(255, 71, 87, 0.1));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #ff6b81;
+            font-size: 3.5rem;
+            transition: all 0.5s ease;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border: 2px solid rgba(255, 107, 129, 0.3);
+            position: relative;
+            animation: photoEntrance 1.2s ease-out forwards;
+        }
+        
+        .memory:nth-child(1) { animation-delay: 4.1s; }
+        .memory:nth-child(2) { animation-delay: 4.3s; }
+        .memory:nth-child(3) { animation-delay: 4.5s; }
+        .memory:nth-child(4) { animation-delay: 4.7s; }
+        .memory:nth-child(5) { animation-delay: 4.9s; }
+        
+        .memory:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 15px 30px rgba(255, 107, 129, 0.4);
+            border-color: #ff6b81;
+        }
+        
+        .memory:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 107, 129, 0);
+            transition: 0.3s;
+        }
+        
+        .memory:hover:after {
+            background: rgba(255, 107, 129, 0.1);
+        }
+        
+        /* Pesan akhir dengan efek emosional */
+        @keyframes finalMessage {
+            0% { 
+                opacity: 0; 
+                transform: translateY(50px) scale(0.8);
+                filter: blur(10px);
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+        
+        .final-message {
+            background: linear-gradient(135deg, rgba(255, 107, 129, 0.15), rgba(255, 71, 87, 0.05));
+            border-radius: 20px;
+            padding: 35px;
+            margin-top: 30px;
+            text-align: center;
+            border: 2px solid rgba(255, 107, 129, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            animation: finalMessage 2s ease-out forwards;
+            animation-delay: 5.5s;
+        }
+        
+        .final-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #ffdde1;
+            line-height: 1.4;
+            margin-bottom: 20px;
+            text-shadow: 0 3px 10px rgba(255, 107, 129, 0.3);
+        }
+        
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #ff6b81;
+            margin-top: 20px;
+            text-align: right;
+        }
+        
+        .footer {
+            color: #8892b0;
+            font-size: 0.9rem;
+            margin-top: 30px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            opacity: 0;
+            animation: subtitleEntrance 1.5s ease-out forwards;
+            animation-delay: 6.5s;
+        }
+        
+        /* Efek partikel jatuh */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .particle {
+            position: absolute;
+            background: #ff6b81;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            .message-box { padding: 20px; }
+            .memory { width: 120px; height: 120px; font-size: 2.8rem; }
+            .container { padding: 25px; }
+            .final-text { font-size: 2rem; }
+        }
+        
+        @media (max-width: 480px) {
+            h1 { font-size: 2.5rem; }
+            .message { font-size: 1.1rem; }
+            .memory { width: 100px; height: 100px; font-size: 2.2rem; }
+            .love-button { padding: 15px 30px; font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="pulse-heart">
+        <i class="fas fa-heart"></i>
+    </div>
+    
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>Untuk Kamu, Cintaku</h1>
+            <p class="subtitle">Di Hari yang Penuh Cinta Ini</p>
+            <p class="date">14 Februari 2026</p>
+        </div>
+        
+        <div class="message-container">
+            <div class="message-box">
+                <p class="message">Terkadang aku bertanya-tanya, bagaimana bisa dunia memberiku keberuntungan sebesar ini? Bagaimana bisa bintang-bintang berbaris sempurna untuk mempertemukan kita? Kamu adalah jawaban dari semua doa yang tak pernah kuucapkan.</p>
+            </div>
+            
+            <div class="message-box">
+                <p class="message">Setiap detik bersamamu terasa seperti halaman baru dalam buku indah yang tak ingin kuakhiri. Dalam matamu, aku menemukan rumah. Dalam pelukmu, aku menemukan ketenangan. Dalam cintamu, aku menemukan arti kehidupan yang sesungguhnya.</p>
+            </div>
+            
+            <div class="message-box">
+                <p class="message">Hari ini, di Hari Valentine, aku ingin kau tahu bahwa cintaku padamu bukan hanya untuk hari ini. Ia adalah untuk setiap bangun pagi, untuk setiap senja yang kita lewati, untuk setiap tantangan yang kita hadapi bersama, dan untuk setiap mimpi yang akan kita raih berdua.</p>
+            </div>
+        </div>
+        
+        <div class="interactive-area">
+            <button class="love-button" id="loveButton">
+                <i class="fas fa-heart"></i> Sentuh Hati Ini Untukku
+            </button>
+            <div class="heart-counter">
+                Detak Jantungku: <span id="heartCount">0</span> <i class="fas fa-heart counter-heart" id="counterHeart"></i>
+            </div>
+        </div>
+        
+        <div class="gallery">
+            <div class="memory" id="memory1">
+                <i class="fas fa-heartbeat"></i>
+            </div>
+            <div class="memory" id="memory2">
+                <i class="fas fa-star-and-crescent"></i>
+            </div>
+            <div class="memory" id="memory3">
+                <i class="fas fa-infinity"></i>
+            </div>
+            <div class="memory" id="memory4">
+                <i class="fas fa-hand-holding-heart"></i>
+            </div>
+            <div class="memory" id="memory5">
+                <i class="fas fa-kiss-beam"></i>
+            </div>
+        </div>
+        
+        <div class="final-message" id="finalMessage">
+            <p class="final-text">"Aku tak memilih jatuh cinta padamu, itu terjadi. Tapi aku memilih untuk tetap mencintaimu setiap hari, dengan segala kesadaran dan keyakinan."</p>
+            <p class="final-text">Terima kasih telah menjadi cahaya dalam hidupku.</p>
+            <p class="signature">Selamanya milikmu,<br>Alen</p>
+        </div>
+        
+        <div class="footer">
+            <p>Dibuat dengan setiap detak jantung dan setiap tarikan napas | © 2026 Kode Cinta Abadi By Ale</p>
+        </div>
+    </div>
+
+    <script>
+        // Inisialisasi variabel
+        let heartCount = 0;
+        const heartCountElement = document.getElementById('heartCount');
+        const counterHeart = document.getElementById('counterHeart');
+        const loveButton = document.getElementById('loveButton');
+        const finalMessage = document.getElementById('finalMessage');
+        const particlesContainer = document.getElementById('particles');
+        
+        // Efek partikel jatuh
+        function createParticle(x, y) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            particlesContainer.appendChild(particle);
+            
+            const size = Math.random() * 10 + 5;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.left = `${x}px`;
+            particle.style.top = `${y}px`;
+            particle.style.opacity = Math.random() * 0.5 + 0.5;
+            
+            // Warna partikel acak dalam nuansa merah/pink
+            const colors = ['#ff6b81', '#ff4757', '#ff3838', '#ff9ff3', '#ffcccc'];
+            particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            // Animasi partikel jatuh
+            const animation = particle.animate([
+                { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                { transform: `translateY(${Math.random() * 300 + 200}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+            ], {
+                duration: Math.random() * 2000 + 2000,
+                easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+            });
+            
+            animation.onfinish = () => particle.remove();
+        }
+        
+        // Efek klik tombol cinta
+        loveButton.addEventListener('click', function() {
+            heartCount++;
+            heartCountElement.textContent = heartCount;
+            
+            // Animasi hati berdetak
+            counterHeart.style.animation = 'none';
+            setTimeout(() => {
+                counterHeart.style.animation = 'heartPop 0.8s ease-out';
+            }, 10);
+            
+            // Efek visual pada tombol
+            this.style.transform = 'scale(1.05)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 300);
+            
+            // Buat partikel di sekitar tombol
+            const rect = this.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const x = centerX + (Math.random() - 0.5) * 100;
+                    const y = centerY + (Math.random() - 0.5) * 100;
+                    createParticle(x, y);
+                }, i * 50);
+            }
+            
+            // Efek khusus setelah klik tertentu
+            if (heartCount === 7) {
+                // Tambah efek berkelap-kelip pada pesan akhir
+                finalMessage.style.animation = 'finalMessage 1s ease-out, heartbeat 1.5s ease-in-out 3';
+                finalMessage.style.boxShadow = '0 0 30px rgba(255, 107, 129, 0.7)';
+                
+                // Kembalikan setelah 5 detik
+                setTimeout(() => {
+                    finalMessage.style.boxShadow = '0 15px 35px rgba(0, 0, 0, 0.2)';
+                }, 5000);
+            }
+            
+            // Tampilkan efek konfetti setelah 15 klik
+            if (heartCount === 15) {
+                for (let i = 0; i < 100; i++) {
+                    setTimeout(() => {
+                        const x = Math.random() * window.innerWidth;
+                        const y = Math.random() * window.innerHeight;
+                        createParticle(x, y);
+                    }, i * 30);
+                }
+                
+                // Pesan spesial
+                setTimeout(() => {
+                    alert("Cintaku padamu tak terhitung, tak terukur, dan tak akan pernah berakhir. Kamu adalah segalanya bagiku. ❤️");
+                }, 1500);
+            }
+            
+            // Ganti teks tombol setelah beberapa klik
+            if (heartCount === 5) {
+                this.innerHTML = '<i class="fas fa-heart"></i> Terus Sentuh, Sayangku';
+            }
+            if (heartCount === 10) {
+                this.innerHTML = '<i class="fas fa-heart"></i> Kamu Membuat Jantungku Berdebar';
+            }
+            if (heartCount === 20) {
+                this.innerHTML = '<i class="fas fa-heart"></i> Aku Selalu Milikmu';
+            }
+        });
+        
+        // Efek untuk kenangan
+        const memories = document.querySelectorAll('.memory');
+        const memoryMessages = [
+            "Ini adalah detak jantungku setiap kali memikirkanmu.",
+            "Seperti bulan dan bintang, kita saling melengkapi.",
+            "Cintaku padamu tak terbatas, seperti simbol ini.",
+            "Tanganku selalu siap memegang hatimu.",
+            "Setiap ciuman darimu adalah pengakuan cinta tanpa kata."
+        ];
+        
+        memories.forEach((memory, index) => {
+            memory.addEventListener('click', () => {
+                // Efek visual pada memori
+                memory.style.background = 'linear-gradient(135deg, rgba(255, 107, 129, 0.4), rgba(255, 71, 87, 0.3))';
+                memory.style.boxShadow = '0 0 30px rgba(255, 107, 129, 0.6)';
+                memory.style.transform = 'scale(1.2) rotate(-10deg)';
+                
+                // Buat partikel
+                const rect = memory.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+                
+                for (let i = 0; i < 10; i++) {
+                    createParticle(centerX, centerY);
+                }
+                
+                // Tampilkan pesan
+                setTimeout(() => {
+                    alert(memoryMessages[index]);
+                }, 300);
+                
+                // Kembalikan ke normal
+                setTimeout(() => {
+                    memory.style.background = 'linear-gradient(135deg, rgba(255, 107, 129, 0.2), rgba(255, 71, 87, 0.1))';
+                    memory.style.boxShadow = '0 10px 20px rgba(0, 0, 0, 0.2)';
+                    memory.style.transform = 'scale(1)';
+                }, 1500);
+            });
+        });
+        
+        // Efek partikel jatuh acak
+        function createRandomParticle() {
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+            createParticle(x, y);
+            
+            // Jadwalkan partikel berikutnya
+            setTimeout(createRandomParticle, Math.random() * 1000 + 500);
+        }
+        
+        // Mulai efek partikel setelah halaman dimuat
+        window.onload = function() {
+            // Mulai partikel acak
+            setTimeout(() => {
+                for (let i = 0; i < 10; i++) {
+                    setTimeout(createRandomParticle, i * 300);
+                }
+            }, 7000);
+            
+            // Tambahkan efek scroll halus
+            document.querySelector('.final-message').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'center'
+            });
+        };
+        
+        // Efek cursor mengikuti
+        document.addEventListener('mousemove', function(e) {
+            // Buat partikel di sekitar cursor sesekali
+            if (Math.random() > 0.7) {
+                createParticle(e.clientX, e.clientY);
+            }
+        });
+    </script>
+</body>
+</html>
